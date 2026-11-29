@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.soninhoindependente.app",
+  "appName": "Soninho Independente",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
