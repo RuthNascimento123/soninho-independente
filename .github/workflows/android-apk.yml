@@ -30,7 +30,8 @@ jobs:
           java-version: 17
 
       - name: Configurar Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        packages: 'platform-tools' 
 
       - name: Instalar dependências
         run: npm install
