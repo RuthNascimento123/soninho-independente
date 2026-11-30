@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3ff">
+<title>Soninho Independente</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brandmark">☾</div>
+  <div><h1>Soninho Independente</h1><p>Um passo de cada vez, um soninho de cada vez.</p></div>
+  <button id="themeToggle" class="icon-btn" aria-label="Alternar tema">☼</button>
+</header>
+<main>
+<section class="welcome card">
+  <p class="eyebrow">SEU CANTINHO DO SONO</p>
+  <h2 id="welcomeTitle">Vamos cuidar do soninho?</h2>
+  <p id="welcomeText">Cadastre seu bebê e acompanhe cada pequena conquista.</p>
+  <button class="primary" id="profileOpen">Cadastrar / editar bebê</button>
+</section>
+<section class="card"><div class="section-head"><h2>Aparência</h2><span class="pill">Personalizável</span></div><label class="notes-label">Tema do aplicativo<select id="themeSelect"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label><p class="small">Sua preferência fica salva neste aparelho.</p></section>
+
+<section class="card">
+  <div class="section-head"><h2>Missões de sono</h2><span class="pill">Passo a passo</span></div>
+  <div class="mission">
+    <div class="mission-icon">♡</div><div class="mission-body"><h3>Mamada para o balanço</h3><p>Separar gradualmente a mamada do momento de adormecer.</p><label>Data de início <input type="date" id="mission1Date"></label><button class="secondary" id="mission1Save">Salvar missão</button></div>
+  </div>
+  <div class="mission">
+    <div class="mission-icon">☾</div><div class="mission-body"><h3>Cama compartilhada para o berço</h3><p>Planeje quando deseja iniciar essa próxima transição.</p><label>Data de início <input type="date" id="mission2Date"></label><button class="secondary" id="mission2Save">Agendar missão</button><p class="small" id="mission2Status">Ainda não agendada.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Rotina de hoje</h2><span id="todayDate" class="pill"></span></div>
+  <p class="muted">Marque o que aconteceu. Não é uma prova, é um diário gentil.</p>
+  <div id="tasks" class="tasks">
+    <label class="task"><input type="checkbox" data-task="feed"> Mamada tranquila</label>
+    <label class="task"><input type="checkbox" data-task="separated"> Terminou a mamada antes do balanço</label>
+    <label class="task"><input type="checkbox" data-task="rock"> Adormeceu com balanço suave</label>
+    <label class="task"><input type="checkbox" data-task="parent"> Outro cuidador participou</label>
+    <label class="task"><input type="checkbox" data-task="safe"> Foi colocado em espaço de sono seguro</label>
+  </div>
+  <label class="notes-label">Como o bebê adormeceu em relação ao leite?
+<select id="feedingSleep">
+<option value="">Não registrar / não se aplica</option>
+<option value="Somente no tetê">Somente no tetê (peito)</option>
+<option value="Somente com mamadeira">Somente com mamadeira</option>
+<option value="Tetê e mamadeira durante a noite">Tetê e mamadeira durante a noite</option>
+<option value="Sem tetê ou mamadeira para adormecer">Sem tetê ou mamadeira para adormecer</option>
+</select>
+</label>
+<label class="notes-label">Anotações do dia<textarea id="notes" rows="3" placeholder="Como foi o sono hoje?"></textarea></label>
+  <button class="primary full" id="saveDay">Salvar registro de hoje</button>
+  <p id="saveStatus" class="small" role="status"></p>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2>Minha evolução</h2><span class="pill" id="recordCount">0 registros</span></div>
+  <div id="history" class="history"><p class="muted">Seus registros aparecerão aqui.</p></div>
+</section>
+
+<section class="card safety">
+  <h2>Um lembrete de cuidado</h2>
+  <p>O balanço pode ajudar a acalmar, mas o bebê deve dormir em uma superfície própria, firme, plana e sem objetos soltos. Evite adormecer com o bebê nos braços ou em sofá/poltrona. O app apoia a rotina, não substitui orientação pediátrica.</p>
+</section>
+</main>
+<footer>Feito com carinho para cada família. ♡</footer>
+</div>
+
+<dialog id="profileDialog">
+<form method="dialog" id="profileForm">
+  <div class="dialog-head"><h2>Perfil do bebê</h2><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div>
+  <label>Nome do bebê<input id="babyName" maxlength="40" placeholder="Nome do bebê"></label>
+  <label>Data de nascimento<input id="birthDate" type="date"></label>
+  <label>Como deseja ser chamado(a)?
+    <select id="caregiver"><option>Mamãe</option><option>Papai</option><option>Responsável</option><option>Outro cuidador</option></select>
+  </label>
+  <button class="primary full" id="profileSave" value="save">Salvar perfil</button>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
